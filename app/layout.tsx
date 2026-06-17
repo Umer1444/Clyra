@@ -13,41 +13,42 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://clyra.com'),
+  metadataBase: new URL('https://www.clyra.co.in'),
   title: {
     default: "Clyra - Where Vision Meets Execution",
     template: "%s | Clyra"
   },
   description:
-    "Clyra is a collective of builders, thinkers, and makers dedicated to building software that matters. Custom web & mobile apps, cloud infrastructure, automation, and more.",
+    "Clyra is a software development agency based in Navi Mumbai, India. We build custom web apps, mobile apps, cloud infrastructure, AI integrations, and automation solutions that matter.",
   keywords: [
-    "software development",
-    "web development",
-    "app development",
-    "mobile app development",
+    "software development agency India",
+    "web development Navi Mumbai",
+    "app development Mumbai",
+    "custom software development",
+    "mobile app development India",
     "cloud infrastructure",
-    "DevOps",
-    "automation",
+    "DevOps India",
+    "automation agency",
     "AI integration",
-    "custom software",
-    "Clyra",
-    "Navi Mumbai",
-    "Mumbai",
-    "India",
-    "startup",
-    "agency",
-    "software consulting",
-    "digital transformation",
     "SaaS development",
     "API development",
-    "full-stack development"
+    "full-stack development",
+    "Next.js development",
+    "React development",
+    "software consulting India",
+    "digital transformation",
+    "startup software agency",
+    "Clyra",
+    "clyra.co.in",
   ],
-  authors: [{ name: "Clyra Team" }],
+  authors: [{ name: "Clyra Team", url: "https://www.clyra.co.in" }],
   creator: "Clyra",
   publisher: "Clyra",
+  category: "technology",
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -58,42 +59,48 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://clyra.com",
+    locale: "en_IN",
+    url: "https://www.clyra.co.in",
     siteName: "Clyra",
     title: "Clyra - Where Vision Meets Execution",
-    description: "We bring together a collective of builders, thinkers, and makers dedicated to building software that matters.",
+    description: "Custom web & mobile apps, cloud infrastructure, automation, and AI solutions. Built by a collective of builders, thinkers, and makers.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Clyra - Software Development Agency",
+        type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Clyra - Where Vision Meets Execution",
-    description: "We bring together a collective of builders, thinkers, and makers dedicated to building software that matters.",
-    images: ["/og-image.png"],
+    site: "@clyra",
     creator: "@clyra",
+    title: "Clyra - Where Vision Meets Execution",
+    description: "Custom web & mobile apps, cloud infrastructure, automation, and AI solutions.",
+    images: [
+      {
+        url: "/og-image.png",
+        alt: "Clyra - Software Development Agency",
+      }
+    ],
   },
   alternates: {
-    canonical: "https://clyra.com",
-  },
-  verification: {
-    google: "your-google-verification-code",
+    canonical: "https://www.clyra.co.in",
   },
   icons: {
     icon: [
-      { url: '/favicon.png', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
-    shortcut: '/favicon.png',
+    shortcut: [{ url: '/favicon.svg' }],
   },
+  manifest: '/site.webmanifest',
 };
 
 export default function RootLayout({
@@ -101,14 +108,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Structured Data (JSON-LD)
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Clyra",
-    "url": "https://clyra.com",
-    "logo": "https://clyra.com/logo.png",
-    "description": "Software development agency specializing in custom web & mobile applications, cloud infrastructure, and automation solutions.",
+    "url": "https://www.clyra.co.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.clyra.co.in/logo.png",
+      "width": 512,
+      "height": 512,
+    },
+    "description": "Software development agency specializing in custom web & mobile applications, cloud infrastructure, AI integrations, and automation solutions.",
+    "foundingDate": "2024",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Navi Mumbai",
@@ -118,8 +130,8 @@ export default function RootLayout({
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "Customer Service",
-      "email": "hello@clyra.com",
-      "url": "https://clyra.com/contact"
+      "email": "hello@clyra.co.in",
+      "url": "https://www.clyra.co.in/contact"
     },
     "sameAs": [
       "https://twitter.com/clyra",
@@ -132,10 +144,12 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Clyra",
-    "url": "https://clyra.com",
+    "url": "https://www.clyra.co.in",
+    "description": "Software development agency building custom web & mobile apps, cloud infrastructure, and AI solutions.",
+    "inLanguage": "en-IN",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://clyra.com/search?q={search_term_string}",
+      "target": "https://www.clyra.co.in/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -144,6 +158,12 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <head>
         <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+        {/* SVG favicon = truly transparent, no white background */}
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#16a34a" />
+        <meta name="msapplication-TileColor" content="#16a34a" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

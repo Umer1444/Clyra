@@ -11,4 +11,4 @@ Disallow: /reset-password
 Disallow: /api/
 
 # Sitemaps
-Sitemap: https://clyra.com/sitemap.xml
+Sitemap: https://www.clyra.co.in/sitemap.xml

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Outer dark ring track -->
+  <path
+    d="M 76 24 A 38 38 0 1 0 76 76"
+    stroke="#052e16"
+    stroke-width="11"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Main green C arc -->
+  <path
+    d="M 76 24 A 38 38 0 1 0 76 76"
+    stroke="#16a34a"
+    stroke-width="7"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Inner arc detail -->
+  <path
+    d="M 68 32 A 26 26 0 1 0 68 68"
+    stroke="#15803d"
+    stroke-width="3"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Top endpoint dot (dark) -->
+  <circle cx="76" cy="24" r="5.5" fill="#052e16"/>
+  <!-- Top endpoint dot (bright green) -->
+  <circle cx="76" cy="24" r="3.5" fill="#4ade80"/>
+  <!-- Bottom endpoint dot (dark) -->
+  <circle cx="76" cy="76" r="5.5" fill="#052e16"/>
+  <!-- Bottom endpoint dot (bright green) -->
+  <circle cx="76" cy="76" r="3.5" fill="#4ade80"/>
+</svg>

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://clyra.com'
+  const baseUrl = 'https://www.clyra.co.in'
   
   return [
     {
