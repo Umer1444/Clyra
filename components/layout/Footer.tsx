@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
+import ClyraLogo from "./ClyraLogo";
 
 function LinkedinIcon() {
   return (
@@ -31,22 +32,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Col 1 - Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              {/* Inline SVG logomark */}
-              <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="16" cy="16" r="16" fill="#16a34a" />
-                <path
-                  d="M22 10.5C20.3 9.2 18.2 8.5 16 8.5C10.75 8.5 6.5 12.75 6.5 18C6.5 23.25 10.75 27.5 16 27.5C18.2 27.5 20.3 26.8 22 25.5"
-                  stroke="white"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <circle cx="22.5" cy="10.5" r="2" fill="#bbf7d0" />
-                <circle cx="22.5" cy="25.5" r="2" fill="#bbf7d0" />
-                <line x1="22.5" y1="12.5" x2="22.5" y2="23.5" stroke="#bbf7d0" strokeWidth="1" strokeDasharray="2 2" />
-              </svg>
-              <span className="font-bold text-xl">Clyra</span>
+            <div className="mb-4">
+              <ClyraLogo size={32} showWordmark={true} wordmarkColor="white" />
             </div>
             <p className="text-green-300 text-sm mb-5 leading-relaxed">
               Where Vision Meets Execution

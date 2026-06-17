@@ -5,12 +5,14 @@ interface ClyraLogoProps {
   size?: number
   showWordmark?: boolean
   className?: string
+  wordmarkColor?: string
 }
 
 export default function ClyraLogo({
   size = 32,
   showWordmark = true,
   className = '',
+  wordmarkColor = '#111827',
 }: ClyraLogoProps) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
@@ -154,11 +156,12 @@ export default function ClyraLogo({
       {/* Wordmark */}
       {showWordmark && (
         <motion.span
-          className="font-semibold tracking-tight text-gray-900 select-none"
+          className="font-semibold tracking-tight select-none"
           style={{
             fontFamily: "'DM Serif Display', Georgia, serif",
             fontSize: size * 0.65,
             lineHeight: 1,
+            color: wordmarkColor,
           }}
           initial={{ opacity: 0, x: -6 }}
           animate={{ opacity: 1, x: 0 }}
