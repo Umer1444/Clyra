@@ -1,0 +1,14 @@
+# Clyra Website - Robots.txt
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /api/
+
+# Sitemaps
+Sitemap: https://clyra.com/sitemap.xml
