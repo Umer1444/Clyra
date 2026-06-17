@@ -19,8 +19,8 @@ const contactItems: { icon: IconType; label: string; value: string; href: string
   {
     icon: Mail,
     label: "EMAIL US",
-    value: "beingofficial@gmail.com",
-    href: "mailto:beingofficial@gmail.com",
+    value: "support@clyra.co.in",
+    href: "mailto:support@clyra.co.in",
   },
   {
     icon: Phone,

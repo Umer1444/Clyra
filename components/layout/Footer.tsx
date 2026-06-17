@@ -134,8 +134,8 @@ export default function Footer() {
 
         {/* Contact Row */}
         <div className="mt-12 pt-8 border-t border-green-800 flex flex-wrap gap-6 text-sm text-gray-400">
-          <a href="mailto:beingofficial@gmail.com" className="hover:text-white transition-colors">
-            beingofficial@gmail.com
+          <a href="mailto:support@clyra.co.in" className="hover:text-white transition-colors">
+            support@clyra.co.in
           </a>
           <a href="tel:+918591708274" className="hover:text-white transition-colors">
             +91 85917 08274

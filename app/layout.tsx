@@ -130,7 +130,7 @@ export default function RootLayout({
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "Customer Service",
-      "email": "hello@clyra.co.in",
+      "email": "support@clyra.co.in",
       "url": "https://www.clyra.co.in/contact"
     },
     "sameAs": [
