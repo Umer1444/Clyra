@@ -20,7 +20,7 @@ export default function ContactPage() {
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Let&apos;s build something{" "}
-            <span className="text-green-700">great together</span>
+            <span className="text-[#141210]">great together</span>
           </h1>
           <p className="text-gray-500 text-lg max-w-xl mx-auto">
             Have a project in mind? We&apos;d love to hear from you. Share your ideas and
@@ -30,7 +30,7 @@ export default function ContactPage() {
       </section>
 
       {/* Two-column contact section */}
-      <section className="pb-20 px-6" style={{ backgroundColor: "#f9fafb" }}>
+      <section className="pb-20 px-6" style={{ backgroundColor: "#f4efe3" }}>
         <div className="max-w-7xl mx-auto pt-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <ContactInfo />
@@ -44,11 +44,11 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto">
           <div
             className="rounded-3xl px-8 py-14 text-center"
-            style={{ backgroundColor: "#052e16" }}
+            style={{ backgroundColor: "#141210" }}
           >
             <h2 className="text-3xl font-bold text-white mb-3">Ready to start your project?</h2>
-            <p className="text-green-200/80 mb-8 max-w-md mx-auto text-sm">
-              Use the form above or reach out directly - we typically reply within 24–48 hours.
+            <p className="text-[#e2dbca]/80 mb-8 max-w-md mx-auto text-sm">
+              Use the form above or reach out directly - we typically reply within 24-48 hours.
             </p>
           <a
               href="#contact-form"

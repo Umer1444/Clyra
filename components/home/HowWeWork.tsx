@@ -27,7 +27,7 @@ const steps = [
 
 export default function HowWeWork() {
   return (
-    <section className="py-24 px-6" style={{ backgroundColor: "#f9fafb" }}>
+    <section className="py-24 px-6" style={{ backgroundColor: "#f4efe3" }}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -40,7 +40,7 @@ export default function HowWeWork() {
             <SectionLabel label="How We Work" />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-            A process built for <span className="text-green-700">clarity and speed.</span>
+            A process built for <span className="text-[#141210]">clarity and speed.</span>
           </h2>
         </motion.div>
 
@@ -52,9 +52,9 @@ export default function HowWeWork() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-md hover:border-green-100 transition-all duration-300 cursor-default"
+              className="relative bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-md hover:border-[#ece5d5] transition-all duration-300 cursor-default"
             >
-              <div className="text-5xl font-bold text-green-200 mb-4 leading-none select-none">
+              <div className="text-5xl font-bold text-[#e2dbca] mb-4 leading-none select-none">
                 {step.num}
               </div>
               <h3 className="font-bold text-gray-900 text-base mb-2">{step.title}</h3>

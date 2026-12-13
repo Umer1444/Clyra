@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: "How long does a typical project take?",
-    a: "It depends on scope, but most MVPs take 6–12 weeks. Larger products with custom infrastructure can take 3–6 months. We always provide a clear timeline upfront - and we stick to it.",
+    a: "It depends on scope, but most MVPs take 6-12 weeks. Larger products with custom infrastructure can take 3-6 months. We always provide a clear timeline upfront - and we stick to it.",
   },
 ];
 
@@ -27,7 +27,7 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section className="py-24 px-6" style={{ backgroundColor: "#f9fafb" }}>
+    <section className="py-24 px-6" style={{ backgroundColor: "#f4efe3" }}>
       <div className="max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

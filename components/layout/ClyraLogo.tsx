@@ -47,7 +47,7 @@ export default function ClyraLogo({
           {/* Outer arc track (subtle background ring) */}
           <motion.path
             d="M 76 24 A 38 38 0 1 0 76 76"
-            stroke="#052e16"
+            stroke="#141210"
             strokeWidth="11"
             strokeLinecap="round"
             fill="none"
@@ -59,7 +59,7 @@ export default function ClyraLogo({
           {/* Main C arc - animated draw */}
           <motion.path
             d="M 76 24 A 38 38 0 1 0 76 76"
-            stroke="#16a34a"
+            stroke="#141210"
             strokeWidth="7"
             strokeLinecap="round"
             fill="none"
@@ -72,7 +72,7 @@ export default function ClyraLogo({
           {/* Inner arc */}
           <motion.path
             d="M 68 32 A 26 26 0 1 0 68 68"
-            stroke="#15803d"
+            stroke="#141210"
             strokeWidth="3.5"
             strokeLinecap="round"
             fill="none"
@@ -86,7 +86,7 @@ export default function ClyraLogo({
             cx="76"
             cy="24"
             r="5"
-            fill="#052e16"
+            fill="#141210"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.3, delay: 0.9, type: 'spring', stiffness: 400 }}
@@ -96,7 +96,7 @@ export default function ClyraLogo({
             cx="76"
             cy="24"
             r="3.5"
-            fill="#4ade80"
+            fill="#f6c344"
             filter="url(#dotGlow)"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: [0, 1.3, 1], opacity: [0, 1, 1] }}
@@ -108,7 +108,7 @@ export default function ClyraLogo({
             cx="76"
             cy="76"
             r="5"
-            fill="#052e16"
+            fill="#141210"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.3, delay: 1.0, type: 'spring', stiffness: 400 }}
@@ -118,7 +118,7 @@ export default function ClyraLogo({
             cx="76"
             cy="76"
             r="3.5"
-            fill="#4ade80"
+            fill="#f6c344"
             filter="url(#dotGlow)"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: [0, 1.3, 1], opacity: [0, 1, 1] }}
@@ -130,7 +130,7 @@ export default function ClyraLogo({
             cx="76"
             cy="24"
             r="5"
-            stroke="#4ade80"
+            stroke="#f6c344"
             strokeWidth="1.5"
             fill="none"
             initial={{ scale: 1, opacity: 0.8 }}
@@ -143,7 +143,7 @@ export default function ClyraLogo({
             cx="76"
             cy="76"
             r="5"
-            stroke="#4ade80"
+            stroke="#f6c344"
             strokeWidth="1.5"
             fill="none"
             initial={{ scale: 1, opacity: 0.8 }}

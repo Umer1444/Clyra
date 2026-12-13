@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/shared/SectionLabel";
+import GradientText from "@/components/ui/GradientText";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -20,192 +21,99 @@ function GithubIcon({ className }: { className?: string }) {
   );
 }
 
-const leaders = [
-  {
-    name: "Tanisha Chauhan",
-    role: "Founder & MLOps Engineer",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80",
-    bio:
-      "Visionary product strategist who drives Clyra's mission to deliver software that truly matters. Tanisha leads client relationships and ensures every project aligns with its business goals.",
-    tags: ["Product Strategy", "Client Relations", "UX Design"],
-    linkedin: "https://linkedin.com/in/tanisha-chauhan",
-    github: "https://github.com/GLITCHIVY",
-  },
-  {
-    name: "Umer Shaikh",
-    role: "Founder & AI Engineer",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80",
-    bio:
-      "Full-stack engineer and technical architect who ensures every product Clyra ships is built to the highest standard - fast, scalable, and future-proof.",
-    tags: ["Full-Stack Dev", "Cloud Architecture", "AI & LLMs"],
-    linkedin: "https://www.linkedin.com/in/umershaikh-ai",
-    github: "https://github.com/Umer1444",
-  },
-];
+const founder = {
+  name: "Umer Shaikh",
+  role: "Founder & Engineer",
+  initials: "US",
+  bio: "Full-stack and AI engineer who started Clyra to build software that actually ships. From web and mobile apps to n8n automations and final-year college projects, every build is clean, documented, and done right.",
+  tags: ["Full-Stack Dev", "AI & LLMs", "n8n Automation", "Cloud Architecture"],
+  linkedin: "https://www.linkedin.com/in/umershaikh-ai",
+  github: "https://github.com/Umer1444",
+};
 
 export default function MeetLeaders() {
   return (
-    <section style={{ backgroundColor: "#fff", padding: "96px 24px" }}>
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-white px-6 py-24">
+      <div className="mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ textAlign: "center", marginBottom: 56 }}
+          className="mb-14 text-center"
         >
-          <div className="flex justify-center mb-4">
-            <SectionLabel label="Meet the Founders" />
+          <div className="mb-4 flex justify-center">
+            <SectionLabel label="Who's Behind Clyra" />
           </div>
-          <h2
-            style={{
-              fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
-              fontWeight: 800,
-              color: "#111827",
-              letterSpacing: "-0.02em",
-              marginBottom: 10,
-            }}
-          >
-            The people behind Clyra
+          <h2 className="mb-2.5 text-2xl font-extrabold tracking-tight text-gray-900 md:text-[2.2rem]">
+            The person behind <GradientText>Clyra.</GradientText>
           </h2>
-          <p style={{ color: "#6b7280", fontSize: 16, maxWidth: 440, margin: "0 auto" }}>
-            Two founders building something they&apos;re proud of - with conviction, care, and craft.
+          <p className="mx-auto max-w-md text-base text-gray-500">
+            Built and run with conviction, care, and craft.
           </p>
         </motion.div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: 24,
-            maxWidth: 800,
-            margin: "0 auto",
-          }}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          whileHover={{ y: -4, boxShadow: "0 18px 50px -12px rgba(20,18,16,0.25)" }}
+          className="mx-auto flex max-w-2xl flex-col items-center gap-7 rounded-3xl border border-gray-100 bg-white p-8 text-center shadow-[0_2px_16px_rgba(0,0,0,0.05)] transition-shadow sm:flex-row sm:items-start sm:p-10 sm:text-left"
         >
-          {leaders.map((leader, i) => (
-            <motion.div
-              key={leader.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              style={{
-                backgroundColor: "#fff",
-                border: "1px solid #f3f4f6",
-                borderRadius: 20,
-                overflow: "hidden",
-                boxShadow: "0 2px 12px rgba(0,0,0,0.05)",
-                transition: "box-shadow 0.25s, transform 0.25s",
-              }}
-              whileHover={{ boxShadow: "0 10px 40px rgba(0,0,0,0.1)", y: -4 }}
-            >
-              {/* Image */}
-              <div style={{ position: "relative", overflow: "hidden", height: 240 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={leader.image}
-                  alt={leader.name}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "center top",
-                    transition: "transform 0.5s ease",
-                  }}
-                />
-                {/* Gradient overlay */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(to top, rgba(5,46,22,0.4) 0%, transparent 60%)",
-                  }}
-                />
-              </div>
+          {/* Branded initials avatar (no stock photo) */}
+          <div
+            className="flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-2xl text-3xl font-extrabold text-white shadow-lg"
+            style={{
+              background: "linear-gradient(135deg, #141210 0%, #141210 100%)",
+            }}
+            aria-hidden="true"
+          >
+            {founder.initials}
+          </div>
 
-              {/* Content */}
-              <div style={{ padding: "22px 24px 24px" }}>
-                <h3
-                  style={{
-                    fontWeight: 800,
-                    fontSize: 18,
-                    color: "#111827",
-                    marginBottom: 2,
-                  }}
-                >
-                  {leader.name}
-                </h3>
-                <p
-                  style={{
-                    color: "#16a34a",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    marginBottom: 12,
-                    letterSpacing: "0.01em",
-                  }}
-                >
-                  {leader.role}
-                </p>
-                <p
-                  style={{
-                    color: "#6b7280",
-                    fontSize: 14,
-                    lineHeight: 1.65,
-                    marginBottom: 16,
-                  }}
-                >
-                  {leader.bio}
-                </p>
+          <div className="flex-1">
+            <h3 className="text-xl font-extrabold text-gray-900">{founder.name}</h3>
+            <p className="mt-0.5 text-sm font-semibold text-[#141210]">
+              {founder.role}
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-gray-500">
+              {founder.bio}
+            </p>
 
-                {/* Tags */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 18 }}>
-                  {leader.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      style={{
-                        fontSize: 11,
-                        fontWeight: 600,
-                        color: "#052e16",
-                        backgroundColor: "#f0fdf4",
-                        border: "1px solid #bbf7d0",
-                        borderRadius: 9999,
-                        padding: "3px 10px",
-                        letterSpacing: "0.02em",
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+            <div className="mt-5 flex flex-wrap justify-center gap-1.5 sm:justify-start">
+              {founder.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-[#e2dbca] bg-[#f4efe3] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[#141210]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
 
-                {/* Social links */}
-                <div style={{ display: "flex", gap: 8 }}>
-                  <a
-                    href={leader.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-green-50 hover:text-green-600 transition-colors flex items-center justify-center"
-                    aria-label={`${leader.name} LinkedIn`}
-                  >
-                    <LinkedinIcon className="w-[15px] h-[15px]" />
-                  </a>
-                  <a
-                    href={leader.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-green-50 hover:text-green-600 transition-colors flex items-center justify-center"
-                    aria-label={`${leader.name} GitHub`}
-                  >
-                    <GithubIcon className="w-[15px] h-[15px]" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+            <div className="mt-6 flex justify-center gap-2 sm:justify-start">
+              <a
+                href={founder.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center rounded-lg bg-gray-100 p-2 text-gray-700 transition-colors hover:bg-[#f4efe3] hover:text-[#141210]"
+                aria-label={`${founder.name} LinkedIn`}
+              >
+                <LinkedinIcon className="h-[15px] w-[15px]" />
+              </a>
+              <a
+                href={founder.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center rounded-lg bg-gray-100 p-2 text-gray-700 transition-colors hover:bg-[#f4efe3] hover:text-[#141210]"
+                aria-label={`${founder.name} GitHub`}
+              >
+                <GithubIcon className="h-[15px] w-[15px]" />
+              </a>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

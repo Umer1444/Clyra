@@ -86,8 +86,8 @@ export default function ContactForm() {
               onClick={(e) => e.stopPropagation()}
               className="bg-white rounded-2xl p-8 max-w-md mx-4 shadow-2xl text-center"
             >
-              <div className="w-16 h-16 rounded-full bg-green-50 border-2 border-green-200 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle size={32} className="text-green-600" />
+              <div className="w-16 h-16 rounded-full bg-[#f4efe3] border-2 border-[#e2dbca] flex items-center justify-center mx-auto mb-4">
+                <CheckCircle size={32} className="text-[#141210]" />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">Submission Successful</h3>
               <p className="text-gray-600 text-sm mb-6">
@@ -95,7 +95,7 @@ export default function ContactForm() {
               </p>
               <button
                 onClick={() => setShowSuccessModal(false)}
-                className="w-full bg-green-700 text-white font-semibold py-3 rounded-full hover:bg-green-800 transition-colors"
+                className="w-full bg-[#141210] text-white font-semibold py-3 rounded-full hover:bg-[#141210] transition-colors"
               >
                 Close
               </button>
@@ -113,7 +113,7 @@ export default function ContactForm() {
       >
         <h2 className="font-bold text-gray-900 text-xl mb-1">Send us a message</h2>
         <p className="text-gray-500 text-sm mb-7">
-          Fill in the form and we&apos;ll get back to you within 24–48 hours.
+          Fill in the form and we&apos;ll get back to you within 24-48 hours.
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -127,7 +127,7 @@ export default function ContactForm() {
               type="text"
               placeholder="Your full name"
               {...register("name", { required: "Name is required" })}
-              className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors"
+              className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#141210] focus:ring-1 focus:ring-[#141210] transition-colors"
             />
             {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
           </div>
@@ -143,7 +143,7 @@ export default function ContactForm() {
                 required: "Email is required",
                 pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Invalid email" },
               })}
-              className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors"
+              className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#141210] focus:ring-1 focus:ring-[#141210] transition-colors"
             />
             {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
           </div>
@@ -158,7 +158,7 @@ export default function ContactForm() {
             type="tel"
             placeholder="+91 98765 43210"
             {...register("phone")}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#141210] focus:ring-1 focus:ring-[#141210] transition-colors"
           />
         </div>
 
@@ -169,7 +169,7 @@ export default function ContactForm() {
           <select
             id="service"
             {...register("service", { required: "Please select a service" })}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors bg-white"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-[#141210] focus:ring-1 focus:ring-[#141210] transition-colors bg-white"
           >
             <option value="">Select a service...</option>
             {serviceOptions.map((opt) => (
@@ -188,7 +188,7 @@ export default function ContactForm() {
             type="text"
             placeholder="Brief subject line"
             {...register("subject")}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#141210] focus:ring-1 focus:ring-[#141210] transition-colors"
           />
         </div>
 
@@ -201,7 +201,7 @@ export default function ContactForm() {
             rows={5}
             placeholder="Tell us about your project, timeline, and any technical constraints..."
             {...register("message", { required: "Message is required" })}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors resize-none"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#141210] focus:ring-1 focus:ring-[#141210] transition-colors resize-none"
           />
           {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
         </div>
@@ -209,7 +209,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-green-700 text-white font-semibold py-3.5 rounded-full hover:bg-green-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed text-sm"
+          className="w-full bg-[#141210] text-white font-semibold py-3.5 rounded-full hover:bg-[#141210] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed text-sm"
         >
           {isSubmitting ? (
             "Sending..."

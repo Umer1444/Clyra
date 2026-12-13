@@ -92,7 +92,7 @@ function passwordStrength(password: string) {
     return { label: "Good password", value: 66, tone: "bg-amber-500" };
   }
 
-  return { label: "Strong password", value: 100, tone: "bg-emerald-500" };
+  return { label: "Strong password", value: 100, tone: "bg-[#141210]" };
 }
 
 export default function LoginCard({ initialMode = "signin" }: { initialMode?: AuthMode }) {
@@ -292,15 +292,15 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
-      className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(5,46,22,0.10)] backdrop-blur-2xl"
+      className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(20,18,16,0.10)] backdrop-blur-2xl"
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green-200 to-transparent" />
-      <div className="absolute -top-24 right-0 h-40 w-40 rounded-full bg-green-200/40 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 left-0 h-40 w-40 rounded-full bg-emerald-200/30 blur-3xl pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e2dbca] to-transparent" />
+      <div className="absolute -top-24 right-0 h-40 w-40 rounded-full bg-[#e2dbca]/40 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-0 h-40 w-40 rounded-full bg-[#e2dbca]/30 blur-3xl pointer-events-none" />
 
       <div className="relative p-6 sm:p-8">
         <div className="mb-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-green-100 bg-green-50/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-green-700 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#ece5d5] bg-[#f4efe3]/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#141210] mb-4">
             <Sparkles size={12} />
             {mode === "signin" ? "Welcome back" : "Create account"}
           </div>
@@ -318,13 +318,13 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
           type="button"
           onClick={handleContinueWithSupabase}
           disabled={supabaseLoading || loading}
-          className="w-full flex items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm font-semibold text-gray-800 shadow-sm transition-all hover:border-green-200 hover:bg-green-50/60 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
+          className="w-full flex items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm font-semibold text-gray-800 shadow-sm transition-all hover:border-[#e2dbca] hover:bg-[#f4efe3]/60 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
           aria-label="Continue with Supabase"
         >
           {supabaseLoading ? (
-            <span className="h-4 w-4 rounded-full border-2 border-gray-300 border-t-green-600 animate-spin" />
+            <span className="h-4 w-4 rounded-full border-2 border-gray-300 border-t-[#141210] animate-spin" />
           ) : (
-            <Database size={16} className="text-green-700 shrink-0" />
+            <Database size={16} className="text-[#141210] shrink-0" />
           )}
           <span>{supabaseLoading ? "Preparing sign-in..." : "Continue with Supabase"}</span>
         </button>
@@ -358,7 +358,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 shadow-sm"
+              className="mb-5 rounded-2xl border border-[#e2dbca] bg-[#f4efe3] px-4 py-3 text-sm text-[#141210] shadow-sm"
               role="status"
             >
               <div className="flex items-start gap-2">
@@ -386,7 +386,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                     onBlur={() => updateTouched("fullName")}
                     onChange={(e) => setFullName(e.target.value)}
                     autoComplete="name"
-                    className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                    className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
                   />
                 </div>
                 {touched.fullName && !fullName.trim() && (
@@ -407,7 +407,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     autoComplete="organization"
-                    className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                    className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
                   />
                 </div>
               </div>
@@ -422,7 +422,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                     <button
                       type="button"
                       onClick={() => setCountryOpen((current) => !current)}
-                      className="flex h-full w-full items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white px-3 py-3 text-left text-sm text-gray-900 transition-all hover:border-green-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                      className="flex h-full w-full items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white px-3 py-3 text-left text-sm text-gray-900 transition-all hover:border-[#e2dbca] focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
                       aria-haspopup="listbox"
                       aria-expanded={countryOpen}
                     >
@@ -449,7 +449,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                                 value={countryQuery}
                                 onChange={(event) => setCountryQuery(event.target.value)}
                                 placeholder="Search country"
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-9 pr-3 text-sm text-gray-900 placeholder-gray-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-9 pr-3 text-sm text-gray-900 placeholder-gray-400 focus:border-[#141210] focus:bg-white focus:ring-4 focus:ring-[#141210]/10"
                               />
                             </div>
                           </div>
@@ -464,7 +464,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                                   setCountryQuery("");
                                   setPhoneDigits((current) => current.slice(0, country.maxLength));
                                 }}
-                                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-green-50 ${selectedCountry.iso === country.iso ? "bg-green-50 text-green-900" : "text-gray-700"}`}
+                                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-[#f4efe3] ${selectedCountry.iso === country.iso ? "bg-[#f4efe3] text-[#141210]" : "text-gray-700"}`}
                               >
                                 <span className="font-medium">{country.name}</span>
                                 <span className="text-xs font-semibold text-gray-500">{country.dialCode}</span>
@@ -490,7 +490,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                         onBlur={() => updateTouched("phone")}
                         onChange={(e) => setPhoneDigits(onlyDigits(e.target.value).slice(0, selectedCountry.maxLength))}
                         autoComplete="tel"
-                        className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-4 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                        className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-4 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
                       />
                     </div>
                     <p className="text-[11px] text-gray-500">Stored as {completePhoneNumber}</p>
@@ -520,7 +520,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
                 required
-                className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
               />
             </div>
             {touched.email && !validateEmail(email) && (
@@ -543,7 +543,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 required
-                className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-11 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-11 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
               />
               <button
                 type="button"
@@ -594,7 +594,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   autoComplete="new-password"
                   required
-                  className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-11 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                  className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-11 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
                 />
                 <button
                   type="button"
@@ -615,7 +615,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
             <div className="flex justify-end pt-1">
               <Link
                 href="/forgot-password"
-                className="text-xs font-semibold text-green-700 transition-colors hover:text-green-800"
+                className="text-xs font-semibold text-[#141210] transition-colors hover:text-[#141210]"
               >
                 Forgot password?
               </Link>
@@ -625,7 +625,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
           <button
             type="submit"
             disabled={loading}
-            className="group w-full overflow-hidden rounded-2xl bg-[#052e16] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(5,46,22,0.22)] transition-all hover:bg-[#04401d] disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
+            className="group w-full overflow-hidden rounded-2xl bg-[#141210] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(20,18,16,0.22)] transition-all hover:bg-[#04401d] disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -641,7 +641,7 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
           </button>
 
           <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 text-xs font-medium text-green-700">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#141210]">
               <ShieldCheck size={14} />
               <span>Secure connection</span>
             </div>
@@ -652,11 +652,11 @@ export default function LoginCard({ initialMode = "signin" }: { initialMode?: Au
             >
               {mode === "signin" ? (
                 <>
-                  New here? <span className="font-semibold text-green-700">Create account</span>
+                  New here? <span className="font-semibold text-[#141210]">Create account</span>
                 </>
               ) : (
                 <>
-                  Already have an account? <span className="font-semibold text-green-700">Sign in</span>
+                  Already have an account? <span className="font-semibold text-[#141210]">Sign in</span>
                 </>
               )}
             </button>

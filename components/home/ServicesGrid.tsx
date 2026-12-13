@@ -1,16 +1,12 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Code2, Globe, TrendingUp, Smartphone, Brain } from "lucide-react";
+import { Code2, Globe, TrendingUp, Smartphone, Brain, Workflow, GraduationCap } from "lucide-react";
 import SectionLabel from "@/components/shared/SectionLabel";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import Reveal from "@/components/ui/Reveal";
+import GradientText from "@/components/ui/GradientText";
 
 const services = [
-  {
-    icon: Code2,
-    title: "Software & App Development",
-    desc: "Custom web and mobile applications built with modern stacks for performance, scale, and great user experience.",
-    href: "/services/software-app-development",
-  },
   {
     icon: Globe,
     title: "Website Development",
@@ -18,10 +14,24 @@ const services = [
     href: "/services/web-development",
   },
   {
-    icon: TrendingUp,
-    title: "SEO & Marketing Optimization",
-    desc: "Data-driven SEO and digital marketing that drive qualified traffic and measurable growth.",
-    href: "/services/seo-marketing",
+    icon: Code2,
+    title: "App Development",
+    desc: "Custom web and mobile applications built with modern stacks for performance, scale, and great user experience.",
+    href: "/services/software-app-development",
+  },
+  {
+    icon: Workflow,
+    title: "n8n Workflow Automation",
+    desc: "Connect your apps and let reliable n8n workflows run your operations 24/7 - no more manual busywork.",
+    href: "/services/n8n-automation",
+    isNew: true,
+  },
+  {
+    icon: GraduationCap,
+    title: "College Student Projects",
+    desc: "Final-year & semester projects done right - working code, documentation, report, and viva prep.",
+    href: "/services/college-student-projects",
+    isNew: true,
   },
   {
     icon: Smartphone,
@@ -34,77 +44,69 @@ const services = [
     title: "Large Language Model Training",
     desc: "Custom LLM fine-tuning and training pipelines for your business data. AI that actually understands your domain.",
     href: "/services/llm-training",
-    isNew: true,
+  },
+  {
+    icon: TrendingUp,
+    title: "SEO & Marketing Optimization",
+    desc: "Data-driven SEO and digital marketing that drive qualified traffic and measurable growth.",
+    href: "/services/seo-marketing",
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
 export default function ServicesGrid() {
   return (
-    <section className="py-24 px-6 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
-        >
-          <div className="flex justify-center mb-4">
+    <section className="bg-white px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 text-center">
+          <Reveal className="mb-4 flex justify-center">
             <SectionLabel label="Everything You Need" />
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            One team. Everything you need to build,{" "}
-            <span className="text-green-700">launch, and scale.</span>
-          </h2>
-          <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-            From idea to infrastructure - we cover every aspect of your digital operations.
-          </p>
-        </motion.div>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
+              One team to build, <GradientText>launch, and automate.</GradientText>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <p className="mx-auto max-w-2xl text-lg text-gray-500">
+              From idea to infrastructure to automation - we cover every layer of
+              your digital operations.
+            </p>
+          </Reveal>
+        </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {services.map((svc) => (
-            <motion.div
-              key={svc.title}
-              variants={cardVariants}
-              className="group bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-lg hover:border-green-100 transition-all duration-300 hover:-translate-y-1 flex flex-col relative"
-            >
-              {/* New badge */}
-              {svc.isNew && (
-                <span className="absolute top-4 right-4 bg-green-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-                  New
-                </span>
-              )}
-              <div className="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center mb-5 group-hover:bg-green-100 transition-colors">
-                <svc.icon size={22} className="text-green-700" />
-              </div>
-              <h3 className="font-semibold text-gray-900 text-base mb-2">{svc.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed flex-1">{svc.desc}</p>
-              <div className="mt-5">
-                <Link
-                  href={svc.href}
-                  className="text-green-700 text-sm font-semibold hover:text-green-800 transition-colors"
-                >
-                  See more →
-                </Link>
-              </div>
-            </motion.div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((svc, i) => (
+            <Reveal key={svc.title} delay={(i % 3) * 0.08}>
+              <SpotlightCard className="h-full">
+                {svc.isNew && (
+                  <span className="absolute right-4 top-4 rounded-full bg-[#141210] px-2.5 py-1 text-xs font-semibold text-white">
+                    New
+                  </span>
+                )}
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#f4efe3] transition-colors group-hover:bg-[#ece5d5]">
+                  <svc.icon size={22} className="text-[#141210]" />
+                </div>
+                <h3 className="mb-2 text-base font-semibold text-gray-900">
+                  {svc.title}
+                </h3>
+                <p className="flex-1 text-sm leading-relaxed text-gray-500">
+                  {svc.desc}
+                </p>
+                <div className="mt-5">
+                  <Link
+                    href={svc.href}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#141210] transition-colors hover:text-[#141210]"
+                  >
+                    See more
+                    <span className="transition-transform group-hover:translate-x-0.5">
+                      →
+                    </span>
+                  </Link>
+                </div>
+              </SpotlightCard>
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

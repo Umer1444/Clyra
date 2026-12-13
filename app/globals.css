@@ -1,10 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --green-primary: #052e16;
-  --green-accent: #16a34a;
-  --green-light: #f0fdf4;
-  --auth-card-shadow: 0 24px 80px rgba(5, 46, 22, 0.10);
+  /* editorial palette */
+  --cream: #f4efe3;
+  --cream-deep: #ece5d5;
+  --ink: #141210;
+  --ink-soft: #57534e;
+
+  --accent-purple: #141210;
+  --accent-pink: #ec4899;
+  --accent-yellow: #f6c344;
+  --accent-blue: #2563eb;
+  --accent-teal: #10b981;
+
+  /* legacy tokens kept for components not yet migrated */
+  --green-primary: #141210;
+  --green-accent: #141210;
+  --green-light: #f4efe3;
+  --auth-card-shadow: 0 24px 80px rgba(20, 18, 16, 0.10);
 }
 
 html {
@@ -13,12 +26,12 @@ html {
 
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
-  background-color: #ffffff;
-  color: #111827;
+  background-color: var(--cream);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid rgba(22, 163, 74, 0.9);
+  outline: 2px solid rgba(20, 18, 16, 0.9);
   outline-offset: 3px;
 }
 
@@ -50,19 +63,19 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #ece5d5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #16a34a;
+  background: #141210;
   border-radius: 3px;
 }
 
 @keyframes glowPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7), 0 4px 15px rgba(22, 163, 74, 0.4);
+    box-shadow: 0 0 0 0 rgba(20, 18, 16, 0.7), 0 4px 15px rgba(20, 18, 16, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(22, 163, 74, 0), 0 4px 20px rgba(22, 163, 74, 0.6);
+    box-shadow: 0 0 0 10px rgba(20, 18, 16, 0), 0 4px 20px rgba(20, 18, 16, 0.6);
   }
 }
 
@@ -128,5 +141,115 @@ body {
 .animate-shimmer {
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
+}
+
+/* ===== reactbits / motionsites primitives ===== */
+
+/* Flowing gradient text (GradientText) */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.animate-gradient-text {
+  animation: gradientFlow 6s linear infinite;
+}
+
+/* Aurora backdrop (Aurora) */
+@keyframes auroraFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -8%, 0) scale(1.15); }
+  66% { transform: translate3d(-6%, 6%, 0) scale(0.95); }
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora-blob-1 {
+  width: 42rem; height: 42rem;
+  top: -14rem; left: -8rem;
+  background: radial-gradient(circle at center, rgba(20, 18, 16, 0.55), transparent 65%);
+  animation: auroraFloat 16s ease-in-out infinite;
+}
+.aurora-blob-2 {
+  width: 36rem; height: 36rem;
+  top: -6rem; right: -10rem;
+  background: radial-gradient(circle at center, rgba(20, 18, 16, 0.5), transparent 65%);
+  animation: auroraFloat 20s ease-in-out infinite reverse;
+}
+.aurora-blob-3 {
+  width: 30rem; height: 30rem;
+  bottom: -14rem; left: 30%;
+  background: radial-gradient(circle at center, rgba(192, 132, 252, 0.4), transparent 65%);
+  animation: auroraFloat 24s ease-in-out infinite;
+}
+
+/* Cursor spotlight card (SpotlightCard) */
+.spotlight-card .spotlight-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(20, 18, 16, 0.12),
+    transparent 60%
+  );
+}
+.spotlight-card:hover .spotlight-glow {
+  opacity: 1;
+}
+
+/* Hero cursor spotlight (follows --hx/--hy set on the hero section) */
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--hx, 50%) var(--hy, 25%),
+    rgba(20, 18, 16, 0.16),
+    transparent 60%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-text,
+  .aurora-blob {
+    animation: none !important;
+  }
+}
+
+/* ===== typography & global polish ===== */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: rgba(20, 18, 16, 0.22);
+  color: #141210;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Soft grid texture for light sections (decorative) */
+.grid-texture {
+  background-image:
+    linear-gradient(rgba(20, 18, 16, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 18, 16, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glass card used on dark sections */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
 }
 

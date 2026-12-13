@@ -10,7 +10,7 @@ import CTABanner from "@/components/shared/CTABanner";
 export const metadata: Metadata = {
   title: "About Clyra - Architects of the Digital Future",
   description:
-    "Meet the Clyra team - Tanisha Chauhan and Umer Shaikh, co-founders building software that matters for startups and SMEs.",
+    "Clyra is a software & automation studio by Umer Shaikh - web development, app development, n8n workflow automation, and college student projects.",
 };
 
 export default function AboutPage() {

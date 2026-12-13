@@ -88,7 +88,7 @@ export default function ResetPasswordForm() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(5,46,22,0.10)] backdrop-blur-2xl text-center"
+        className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(20,18,16,0.10)] backdrop-blur-2xl text-center"
       >
         <div className="p-6 sm:p-8">
         <div className="w-16 h-16 rounded-full bg-red-50 border-2 border-red-200 flex items-center justify-center mx-auto mb-4">
@@ -102,7 +102,7 @@ export default function ResetPasswordForm() {
             ? "This password reset link has expired. Please request a new one."
             : "This password reset link is invalid or has already been used. Please request a new one."}
         </p>
-        <Link href="/forgot-password" className="inline-flex w-full items-center justify-center rounded-2xl bg-[#052e16] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(5,46,22,0.22)] transition-all hover:bg-[#04401d]">Request new reset link</Link>
+        <Link href="/forgot-password" className="inline-flex w-full items-center justify-center rounded-2xl bg-[#141210] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(20,18,16,0.22)] transition-all hover:bg-[#04401d]">Request new reset link</Link>
         <Link href="/login" className="inline-block mt-3 text-sm text-gray-600 hover:text-gray-900 font-medium">Back to login</Link>
         </div>
       </motion.div>
@@ -116,7 +116,7 @@ export default function ResetPasswordForm() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(5,46,22,0.10)] backdrop-blur-2xl text-center"
+        className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(20,18,16,0.10)] backdrop-blur-2xl text-center"
       >
         <div className="p-6 sm:p-8">
         <p className="text-gray-600 text-sm">Verifying reset link...</p>
@@ -130,7 +130,7 @@ export default function ResetPasswordForm() {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(5,46,22,0.10)] backdrop-blur-2xl"
+      className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(20,18,16,0.10)] backdrop-blur-2xl"
     >
       <div className="p-6 sm:p-8">
       <h2 className="font-semibold text-gray-900 text-2xl tracking-tight mb-2">Create new password</h2>
@@ -141,7 +141,7 @@ export default function ResetPasswordForm() {
       )}
 
       {successMsg && (
-        <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm rounded-2xl px-4 py-3 mb-5 font-medium">✅ {successMsg}</div>
+        <div className="bg-[#f4efe3] border border-[#e2dbca] text-[#141210] text-sm rounded-2xl px-4 py-3 mb-5 font-medium">✅ {successMsg}</div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -159,7 +159,7 @@ export default function ResetPasswordForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
             />
             <button
               type="button"
@@ -186,7 +186,7 @@ export default function ResetPasswordForm() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
             />
             <button
               type="button"
@@ -202,7 +202,7 @@ export default function ResetPasswordForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-2xl bg-[#052e16] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(5,46,22,0.22)] transition-all hover:bg-[#04401d] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99]"
+          className="w-full rounded-2xl bg-[#141210] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(20,18,16,0.22)] transition-all hover:bg-[#04401d] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99]"
         >
           {loading ? "Updating..." : "Update password →"}
         </button>

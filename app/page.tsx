@@ -1,7 +1,6 @@
 import Hero from "@/components/home/Hero";
 import ServicesGrid from "@/components/home/ServicesGrid";
 import SelectedWork from "@/components/home/SelectedWork";
-import Testimonials from "@/components/home/Testimonials";
 import BrochureSection from "@/components/home/BrochureSection";
 import Stats from "@/components/home/Stats";
 import HowWeWork from "@/components/home/HowWeWork";
@@ -13,7 +12,6 @@ export default function HomePage() {
       <Hero />
       <ServicesGrid />
       <SelectedWork />
-      <Testimonials />
       <BrochureSection />
       <Stats />
       <HowWeWork />

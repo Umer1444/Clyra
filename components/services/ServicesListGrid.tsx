@@ -1,16 +1,10 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Code2, Globe, TrendingUp, Smartphone, Brain } from "lucide-react";
+import { Code2, Globe, TrendingUp, Smartphone, Brain, Workflow, GraduationCap } from "lucide-react";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import Reveal from "@/components/ui/Reveal";
 
 export const allServices = [
-  {
-    icon: Code2,
-    title: "Software & App Development",
-    desc: "Custom web and mobile applications built with modern stacks for performance, scale, and great UX.",
-    slug: "software-app-development",
-    packages: "3 Packages",
-  },
   {
     icon: Globe,
     title: "Website Development",
@@ -19,11 +13,27 @@ export const allServices = [
     packages: "3 Packages",
   },
   {
-    icon: TrendingUp,
-    title: "SEO & Marketing Optimization",
-    desc: "Data-driven SEO and digital marketing that drive qualified traffic and measurable growth.",
-    slug: "seo-marketing",
+    icon: Code2,
+    title: "App Development",
+    desc: "Custom web and mobile applications built with modern stacks for performance, scale, and great UX.",
+    slug: "software-app-development",
     packages: "3 Packages",
+  },
+  {
+    icon: Workflow,
+    title: "n8n Workflow Automation",
+    desc: "Business process automation with n8n - connect your apps, remove manual work, and run operations on reliable workflows.",
+    slug: "n8n-automation",
+    packages: "3 Packages",
+    isNew: true,
+  },
+  {
+    icon: GraduationCap,
+    title: "College Student Projects",
+    desc: "Final-year & semester projects done right - working code, documentation, report, and viva prep for students.",
+    slug: "college-student-projects",
+    packages: "3 Packages",
+    isNew: true,
   },
   {
     icon: Smartphone,
@@ -38,58 +48,56 @@ export const allServices = [
     desc: "Custom LLM fine-tuning and training pipelines for your business data. AI that actually understands your domain.",
     slug: "llm-training",
     packages: "3 Packages",
-    isNew: true,
+  },
+  {
+    icon: TrendingUp,
+    title: "SEO & Marketing Optimization",
+    desc: "Data-driven SEO and digital marketing that drive qualified traffic and measurable growth.",
+    slug: "seo-marketing",
+    packages: "3 Packages",
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.07 } },
-};
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
 export default function ServicesListGrid() {
   return (
-    <section id="services-grid" className="py-24 px-6 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {allServices.map((svc) => (
-            <motion.div
-              key={svc.slug}
-              variants={cardVariants}
-              className="group bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-lg hover:border-green-100 transition-all duration-300 hover:-translate-y-1 flex flex-col relative"
-            >
-              {/* New badge */}
-              {svc.isNew && (
-                <span className="absolute top-4 right-4 bg-green-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-                  New
-                </span>
-              )}
-              <div className="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center mb-5 group-hover:bg-green-100 transition-colors">
-                <svc.icon size={22} className="text-green-700" />
-              </div>
-              <h3 className="font-semibold text-gray-900 text-base mb-2">{svc.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed flex-1">{svc.desc}</p>
-              <div className="mt-5">
-                <Link
-                  href={`/services/${svc.slug}`}
-                  className="text-green-700 text-sm font-semibold hover:text-green-800 transition-colors"
-                >
-                  See more →
-                </Link>
-              </div>
-            </motion.div>
+    <section id="services-grid" className="bg-white px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {allServices.map((svc, i) => (
+            <Reveal key={svc.slug} delay={(i % 3) * 0.08}>
+              <SpotlightCard className="h-full">
+                {svc.isNew && (
+                  <span className="absolute right-4 top-4 rounded-full bg-[#141210] px-2.5 py-1 text-xs font-semibold text-white">
+                    New
+                  </span>
+                )}
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#f4efe3] transition-colors group-hover:bg-[#ece5d5]">
+                  <svc.icon size={22} className="text-[#141210]" />
+                </div>
+                <h3 className="mb-2 text-base font-semibold text-gray-900">
+                  {svc.title}
+                </h3>
+                <p className="flex-1 text-sm leading-relaxed text-gray-500">
+                  {svc.desc}
+                </p>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="text-xs font-medium text-gray-400">
+                    {svc.packages}
+                  </span>
+                  <Link
+                    href={`/services/${svc.slug}`}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#141210] transition-colors hover:text-[#141210]"
+                  >
+                    See more
+                    <span className="transition-transform group-hover:translate-x-0.5">
+                      →
+                    </span>
+                  </Link>
+                </div>
+              </SpotlightCard>
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

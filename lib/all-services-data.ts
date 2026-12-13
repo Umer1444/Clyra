@@ -36,4 +36,20 @@ export const allServicesData = [
     iconName: "Brain",
     isNew: true,
   },
+  {
+    title: "n8n Workflow Automation",
+    desc: "Business process automation with n8n - connect your apps, remove manual work, and run operations on reliable workflows.",
+    slug: "n8n-automation",
+    packages: "3 Packages",
+    iconName: "Workflow",
+    isNew: true,
+  },
+  {
+    title: "College Student Projects",
+    desc: "Final-year & semester projects done right - working code, documentation, report, and viva prep for students.",
+    slug: "college-student-projects",
+    packages: "3 Packages",
+    iconName: "GraduationCap",
+    isNew: true,
+  },
 ];

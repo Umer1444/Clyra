@@ -2,7 +2,7 @@
   <!-- Outer dark ring track -->
   <path
     d="M 76 24 A 38 38 0 1 0 76 76"
-    stroke="#052e16"
+    stroke="#141210"
     stroke-width="11"
     stroke-linecap="round"
     fill="none"
@@ -10,7 +10,7 @@
   <!-- Main green C arc -->
   <path
     d="M 76 24 A 38 38 0 1 0 76 76"
-    stroke="#16a34a"
+    stroke="#141210"
     stroke-width="7"
     stroke-linecap="round"
     fill="none"
@@ -24,11 +24,11 @@
     fill="none"
   />
   <!-- Top endpoint dot (dark) -->
-  <circle cx="76" cy="24" r="5.5" fill="#052e16"/>
+  <circle cx="76" cy="24" r="5.5" fill="#141210"/>
   <!-- Top endpoint dot (bright green) -->
-  <circle cx="76" cy="24" r="3.5" fill="#4ade80"/>
+  <circle cx="76" cy="24" r="3.5" fill="#f6c344"/>
   <!-- Bottom endpoint dot (dark) -->
-  <circle cx="76" cy="76" r="5.5" fill="#052e16"/>
+  <circle cx="76" cy="76" r="5.5" fill="#141210"/>
   <!-- Bottom endpoint dot (bright green) -->
-  <circle cx="76" cy="76" r="3.5" fill="#4ade80"/>
+  <circle cx="76" cy="76" r="3.5" fill="#f6c344"/>
 </svg>

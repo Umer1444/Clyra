@@ -47,7 +47,7 @@ export default function WhyUs() {
             <SectionLabel label="Why Choose Clyra" />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-            We build software that <span className="text-green-700">drives results.</span>
+            We build software that <span className="text-[#141210]">drives results.</span>
           </h2>
         </motion.div>
 
@@ -59,10 +59,10 @@ export default function WhyUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-md hover:border-green-100 transition-all duration-300 cursor-default"
+              className="bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-md hover:border-[#ece5d5] transition-all duration-300 cursor-default"
             >
-              <div className="w-11 h-11 rounded-xl bg-green-50 flex items-center justify-center mb-4">
-                <f.icon size={22} className="text-green-700" />
+              <div className="w-11 h-11 rounded-xl bg-[#f4efe3] flex items-center justify-center mb-4">
+                <f.icon size={22} className="text-[#141210]" />
               </div>
               <h3 className="font-bold text-gray-900 text-sm mb-2">{f.title}</h3>
               <p className="text-gray-500 text-xs leading-relaxed">{f.desc}</p>
@@ -80,7 +80,7 @@ export default function WhyUs() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="text-center"
             >
-              <div className="text-4xl font-bold text-green-700">{stat.value}</div>
+              <div className="text-4xl font-bold text-[#141210]">{stat.value}</div>
               <div className="text-gray-500 text-sm">{stat.label}</div>
             </motion.div>
           ))}

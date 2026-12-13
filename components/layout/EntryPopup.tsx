@@ -47,7 +47,7 @@ function Toast({ visible }: { visible: boolean }) {
             right: 24,
             zIndex: 70,
             backgroundColor: "#ffffff",
-            border: "1px solid #bbf7d0",
+            border: "1px solid #e2dbca",
             boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
             borderRadius: 14,
             padding: "12px 18px",
@@ -161,15 +161,15 @@ export default function EntryPopup() {
     hasError ? "0 0 0 3px rgba(239,68,68,0.12)" : "none";
 
   const focusStyle = {
-    borderColor: "#22c55e",
-    boxShadow: "0 0 0 3px rgba(34,197,94,0.15)",
+    borderColor: "#141210",
+    boxShadow: "0 0 0 3px rgba(20, 18, 16,0.15)",
   };
 
   return (
     <>
       <AnimatePresence>
         {isOpen && (
-          /* Backdrop — this centers everything */
+          /* Backdrop - this centers everything */
           <motion.div
             key="popup-backdrop"
             initial={{ opacity: 0 }}
@@ -184,7 +184,7 @@ export default function EntryPopup() {
               WebkitBackdropFilter: 'blur(6px)',
             }}
           >
-            {/* Modal card — stop click propagation so clicking card doesn't close */}
+            {/* Modal card - stop click propagation so clicking card doesn't close */}
             <motion.div
               key="popup-card"
               initial={{ opacity: 0, scale: 0.92, y: 0 }}
@@ -225,8 +225,8 @@ export default function EntryPopup() {
                       width: 56,
                       height: 56,
                       borderRadius: "50%",
-                      backgroundColor: "#f0fdf4",
-                      border: "2px solid #bbf7d0",
+                      backgroundColor: "#f4efe3",
+                      border: "2px solid #e2dbca",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -240,7 +240,7 @@ export default function EntryPopup() {
                     Request received!
                   </p>
                   <p style={{ fontSize: 13, color: "#6b7280" }}>
-                    Thanks{fields.name ? `, ${fields.name.split(" ")[0]}` : ""}. We&apos;ll reach out within 24–48 hrs.
+                    Thanks{fields.name ? `, ${fields.name.split(" ")[0]}` : ""}. We&apos;ll reach out within 24-48 hrs.
                   </p>
                 </div>
               ) : (
@@ -253,7 +253,7 @@ export default function EntryPopup() {
                         width: 40,
                         height: 40,
                         borderRadius: "50%",
-                        backgroundColor: "#16a34a",
+                        backgroundColor: "#141210",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -399,9 +399,9 @@ export default function EntryPopup() {
                           }}
                         >
                           <option value="">No preference</option>
-                          <option value="morning">Morning (9am – 12pm)</option>
-                          <option value="afternoon">Afternoon (12pm – 4pm)</option>
-                          <option value="evening">Evening (4pm – 7pm)</option>
+                          <option value="morning">Morning (9am - 12pm)</option>
+                          <option value="afternoon">Afternoon (12pm - 4pm)</option>
+                          <option value="evening">Evening (4pm - 7pm)</option>
                         </select>
                         {/* Chevron */}
                         <svg
@@ -434,7 +434,7 @@ export default function EntryPopup() {
                         fontSize: 14,
                         fontWeight: 500,
                         color: "#ffffff",
-                        backgroundColor: "#16a34a",
+                        backgroundColor: "#141210",
                         border: "none",
                         borderRadius: 8,
                         cursor: "pointer",
@@ -442,10 +442,10 @@ export default function EntryPopup() {
                         letterSpacing: "0.01em",
                       }}
                       onMouseEnter={(e) =>
-                        (e.currentTarget.style.backgroundColor = "#15803d")
+                        (e.currentTarget.style.backgroundColor = "#141210")
                       }
                       onMouseLeave={(e) =>
-                        (e.currentTarget.style.backgroundColor = "#16a34a")
+                        (e.currentTarget.style.backgroundColor = "#141210")
                       }
                     >
                       Request my call ✈

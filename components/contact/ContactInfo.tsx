@@ -71,10 +71,10 @@ export default function ContactInfo() {
             href={item.href}
             target={item.href.startsWith("http") ? "_blank" : undefined}
             rel="noopener noreferrer"
-            className="flex items-center gap-4 bg-white border border-gray-100 rounded-xl px-4 py-4 hover:border-green-200 hover:bg-green-50/50 transition-all group"
+            className="flex items-center gap-4 bg-white border border-gray-100 rounded-xl px-4 py-4 hover:border-[#e2dbca] hover:bg-[#f4efe3]/50 transition-all group"
           >
-            <div className="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0 group-hover:bg-green-100 transition-colors">
-              <item.icon size={17} className="text-green-700" />
+            <div className="w-9 h-9 rounded-lg bg-[#f4efe3] flex items-center justify-center flex-shrink-0 group-hover:bg-[#ece5d5] transition-colors">
+              <item.icon size={17} className="text-[#141210]" />
             </div>
             <div className="flex-1">
               <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-0.5">
@@ -82,7 +82,7 @@ export default function ContactInfo() {
               </div>
               <div className="text-sm text-gray-800 font-medium">{item.value}</div>
             </div>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-gray-300 group-hover:text-green-600 transition-colors">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-gray-300 group-hover:text-[#141210] transition-colors">
               <path d="M4 8h8M9 5l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
@@ -90,10 +90,10 @@ export default function ContactInfo() {
       </div>
 
       {/* Response time */}
-      <div className="bg-green-50 border border-green-100 rounded-xl px-4 py-4 flex items-start gap-3">
-        <Clock size={16} className="text-green-600 mt-0.5 flex-shrink-0" />
-        <p className="text-green-800 text-xs leading-relaxed">
-          We typically reply within <strong>24–48 hours</strong> on business days.
+      <div className="bg-[#f4efe3] border border-[#ece5d5] rounded-xl px-4 py-4 flex items-start gap-3">
+        <Clock size={16} className="text-[#141210] mt-0.5 flex-shrink-0" />
+        <p className="text-[#141210] text-xs leading-relaxed">
+          We typically reply within <strong>24-48 hours</strong> on business days.
         </p>
       </div>
 

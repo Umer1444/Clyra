@@ -88,8 +88,8 @@ export default function Navbar() {
               href={l.href}
               className={
                 isActive(l.href)
-                  ? 'text-green-700 font-semibold text-sm transition-colors'
-                  : 'text-gray-700 font-medium text-sm hover:text-green-700 transition-colors'
+                  ? 'text-[#141210] font-semibold text-sm underline decoration-[#f6c344] decoration-2 underline-offset-8 transition-colors'
+                  : 'text-gray-600 font-medium text-sm hover:text-[#141210] transition-colors'
               }
             >
               {l.label}
@@ -102,7 +102,7 @@ export default function Navbar() {
           {user ? (
             <Link
               href="/dashboard"
-              className="hidden md:block text-sm font-medium text-gray-700 hover:text-green-700 transition-colors"
+              className="hidden md:block text-sm font-medium text-gray-700 hover:text-[#141210] transition-colors"
             >
               Dashboard
             </Link>
@@ -110,13 +110,13 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="hidden md:block text-sm font-medium text-gray-700 hover:text-green-700 transition-colors"
+                className="hidden md:block text-sm font-medium text-gray-700 hover:text-[#141210] transition-colors"
               >
                 Login
               </Link>
               <Link
                 href="/signup"
-                className="hidden md:block bg-green-700 hover:bg-green-800 text-white rounded-full px-5 py-2 text-sm font-medium transition-colors"
+                className="hidden md:block border-2 border-[#141210] text-[#141210] hover:bg-[#141210] hover:text-white rounded-full px-[18px] py-1.5 text-sm font-semibold transition-colors"
               >
                 Sign Up
               </Link>
@@ -125,7 +125,7 @@ export default function Navbar() {
           
           <Link
             href="/contact"
-            className="hidden md:block bg-gray-900 hover:bg-gray-800 text-white rounded-full px-5 py-2 text-sm font-medium transition-colors"
+            className="hidden md:block bg-[#141210] hover:bg-[#2a2724] text-white rounded-full px-5 py-2 text-sm font-semibold transition-colors"
           >
             Get Started
           </Link>
@@ -164,7 +164,7 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-xl font-medium text-gray-800 hover:text-green-700"
+                className="text-xl font-medium text-gray-800 hover:text-[#141210]"
               >
                 {l.label}
               </Link>
@@ -174,7 +174,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full text-center bg-green-700 hover:bg-green-800 text-white rounded-full px-6 py-2.5 font-medium transition-colors"
+                  className="w-full text-center bg-[#141210] hover:bg-[#141210] text-white rounded-full px-6 py-2.5 font-medium transition-colors"
                 >
                   Dashboard
                 </Link>
@@ -190,7 +190,7 @@ export default function Navbar() {
                   <Link
                     href="/signup"
                     onClick={() => setMobileOpen(false)}
-                    className="w-full text-center bg-green-700 hover:bg-green-800 text-white rounded-full px-6 py-2.5 font-medium transition-colors"
+                    className="w-full text-center bg-[#141210] hover:bg-[#141210] text-white rounded-full px-6 py-2.5 font-medium transition-colors"
                   >
                     Sign Up
                   </Link>

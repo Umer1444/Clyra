@@ -11,6 +11,8 @@ import {
   TrendingUp,
   Smartphone,
   Brain,
+  Workflow,
+  GraduationCap,
   CalendarCheck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -27,6 +29,8 @@ const iconMap: Record<string, LucideIcon> = {
   TrendingUp,
   Smartphone,
   Brain,
+  Workflow,
+  GraduationCap,
   Headphones: BarChart3, // fallback
 };
 
@@ -46,24 +50,24 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
   return (
     <>
       {/* Hero */}
-      <section className="py-24 px-6" style={{ backgroundColor: "#052e16" }}>
+      <section className="py-24 px-6" style={{ backgroundColor: "#141210" }}>
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-flex items-center gap-2 bg-green-900/60 border border-green-700/40 text-green-300 text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-8 block w-fit">
+            <span className="inline-flex items-center gap-2 bg-[#141210]/60 border border-[#141210]/40 text-[#f6c344] text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-8 block w-fit">
               Our Expertise
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 max-w-3xl leading-tight">
               {service.title}
             </h1>
-            <p className="text-green-200/80 text-lg max-w-2xl mb-8">{service.shortDesc}</p>
+            <p className="text-[#e2dbca]/80 text-lg max-w-2xl mb-8">{service.shortDesc}</p>
             <div className="flex flex-wrap gap-4 mb-8">
               <Link
                 href="/contact"
-                className="bg-white text-green-900 font-semibold px-7 py-3 rounded-full hover:bg-green-50 transition-colors text-sm"
+                className="bg-white text-[#141210] font-semibold px-7 py-3 rounded-full hover:bg-[#f4efe3] transition-colors text-sm"
               >
                 Book a Free Call →
               </Link>
@@ -86,9 +90,9 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
             {service.deliverables.map((d) => (
               <div
                 key={d}
-                className="flex items-center gap-2 bg-green-900/40 border border-green-700/30 text-green-200 text-sm px-4 py-2.5 rounded-xl"
+                className="flex items-center gap-2 bg-[#141210]/40 border border-[#141210]/30 text-[#e2dbca] text-sm px-4 py-2.5 rounded-xl"
               >
-                <CheckCircle2 size={16} className="text-green-400" />
+                <CheckCircle2 size={16} className="text-[#f6c344]" />
                 {d}
               </div>
             ))}
@@ -120,12 +124,12 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl mx-auto rounded-2xl border border-green-100 p-10 text-center"
-            style={{ backgroundColor: "#f0fdf4" }}
+            className="max-w-2xl mx-auto rounded-2xl border border-[#ece5d5] p-10 text-center"
+            style={{ backgroundColor: "#f4efe3" }}
           >
             {/* Icon */}
             <div className="flex justify-center mb-5">
-              <CalendarCheck size={32} className="text-green-600" />
+              <CalendarCheck size={32} className="text-[#141210]" />
             </div>
 
             <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -140,14 +144,14 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
               <Link
                 href="/contact"
                 className="font-medium text-sm px-6 py-3 rounded-full text-white transition-colors hover:opacity-90"
-                style={{ backgroundColor: "#052e16" }}
+                style={{ backgroundColor: "#141210" }}
               >
                 Book a Free Call →
               </Link>
               <Link
                 href="/contact"
-                className="font-medium text-sm px-6 py-3 rounded-full bg-transparent transition-colors hover:bg-green-50"
-                style={{ border: "1px solid #052e16", color: "#052e16" }}
+                className="font-medium text-sm px-6 py-3 rounded-full bg-transparent transition-colors hover:bg-[#f4efe3]"
+                style={{ border: "1px solid #141210", color: "#141210" }}
               >
                 Send Us a Message
               </Link>
@@ -155,7 +159,7 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
 
             {/* Trust line */}
             <p className="text-xs text-gray-400 mt-5">
-              ✅ No commitment required · ✅ Response within 24–48 hrs · ✅ Honest, transparent scoping
+              ✅ No commitment required · ✅ Response within 24-48 hrs · ✅ Honest, transparent scoping
             </p>
           </motion.div>
         </div>
@@ -179,9 +183,9 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
-                  className="flex items-center gap-3 bg-green-50 rounded-xl px-4 py-3"
+                  className="flex items-center gap-3 bg-[#f4efe3] rounded-xl px-4 py-3"
                 >
-                  <CheckCircle2 size={16} className="text-green-600 flex-shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#141210] flex-shrink-0" />
                   <span className="text-gray-700 text-sm">{f}</span>
                 </motion.div>
               ))}
@@ -194,7 +198,7 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
       <TechMarquee />
 
       {/* Process */}
-      <section id="process" className="py-20 px-6" style={{ backgroundColor: "#f0fdf4" }}>
+      <section id="process" className="py-20 px-6" style={{ backgroundColor: "#f4efe3" }}>
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -213,9 +217,9 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white border border-green-100 rounded-2xl p-6"
+                className="bg-white border border-[#ece5d5] rounded-2xl p-6"
               >
-                <div className="text-5xl font-bold text-green-100 mb-4 leading-none">{step.num}</div>
+                <div className="text-5xl font-bold text-[#ece5d5] mb-4 leading-none">{step.num}</div>
                 <h3 className="font-bold text-gray-900 text-base mb-2">{step.title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{step.desc}</p>
               </motion.div>
@@ -241,10 +245,10 @@ export default function ServiceDetailClient({ service, otherServices }: Props) {
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     className="bg-white border border-gray-100 rounded-2xl p-5 hover:shadow-md transition-all"
                   >
-                    <Icon size={20} className="text-green-700 mb-3" />
+                    <Icon size={20} className="text-[#141210] mb-3" />
                     <h3 className="font-semibold text-gray-900 text-sm mb-1">{svc.title}</h3>
                     <p className="text-gray-500 text-xs leading-relaxed mb-3">{svc.desc}</p>
-                    <Link href={`/services/${svc.slug}`} className="text-green-700 text-xs font-semibold hover:text-green-800">
+                    <Link href={`/services/${svc.slug}`} className="text-[#141210] text-xs font-semibold hover:text-[#141210]">
                       See more →
                     </Link>
                   </motion.div>

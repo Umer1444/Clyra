@@ -27,7 +27,7 @@ const legal = ["Privacy Policy", "Terms & Conditions", "Refund Policy", "Securit
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: "#052e16" }} className="text-white">
+    <footer style={{ backgroundColor: "#141210" }} className="text-white">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Col 1 - Brand */}
@@ -35,7 +35,7 @@ export default function Footer() {
             <div className="mb-4">
               <ClyraLogo size={32} showWordmark={true} wordmarkColor="white" />
             </div>
-            <p className="text-green-300 text-sm mb-5 leading-relaxed">
+            <p className="text-[#f6c344] text-sm mb-5 leading-relaxed">
               Where Vision Meets Execution
             </p>
             <p className="text-gray-400 text-sm mb-5 leading-relaxed">
@@ -45,7 +45,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/umershaikh-ai"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-green-800 hover:bg-green-600 transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#141210] hover:bg-[#141210] transition-colors"
               aria-label="LinkedIn"
             >
               <LinkedinIcon />
@@ -54,7 +54,7 @@ export default function Footer() {
 
           {/* Col 2 - Quick Links */}
           <div>
-            <h3 className="font-semibold text-xs uppercase tracking-widest text-green-400 mb-5">
+            <h3 className="font-semibold text-xs uppercase tracking-widest text-[#f6c344] mb-5">
               Quick Links
             </h3>
             <ul className="space-y-2.5">
@@ -73,7 +73,7 @@ export default function Footer() {
 
           {/* Col 3 - Services */}
           <div>
-            <h3 className="font-semibold text-xs uppercase tracking-widest text-green-400 mb-5">
+            <h3 className="font-semibold text-xs uppercase tracking-widest text-[#f6c344] mb-5">
               Services
             </h3>
             <ul className="space-y-2.5">
@@ -92,7 +92,7 @@ export default function Footer() {
 
           {/* Col 4 - Resources + Legal */}
           <div>
-            <h3 className="font-semibold text-xs uppercase tracking-widest text-green-400 mb-5">
+            <h3 className="font-semibold text-xs uppercase tracking-widest text-[#f6c344] mb-5">
               Resources
             </h3>
             <ul className="space-y-2.5 mb-8">
@@ -104,7 +104,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <h3 className="font-semibold text-xs uppercase tracking-widest text-green-400 mb-5">
+            <h3 className="font-semibold text-xs uppercase tracking-widest text-[#f6c344] mb-5">
               Legal &amp; Compliance
             </h3>
             <ul className="space-y-2.5">
@@ -120,7 +120,7 @@ export default function Footer() {
         </div>
 
         {/* Contact Row */}
-        <div className="mt-12 pt-8 border-t border-green-800 flex flex-wrap gap-6 text-sm text-gray-400">
+        <div className="mt-12 pt-8 border-t border-[#141210] flex flex-wrap gap-6 text-sm text-gray-400">
           <a href="mailto:support@clyra.co.in" className="hover:text-white transition-colors">
             support@clyra.co.in
           </a>

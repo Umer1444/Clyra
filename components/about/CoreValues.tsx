@@ -28,7 +28,7 @@ const values = [
 
 export default function CoreValues() {
   return (
-    <section className="py-24 px-6" style={{ backgroundColor: "#f0fdf4" }}>
+    <section className="py-24 px-6" style={{ backgroundColor: "#f4efe3" }}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -56,10 +56,10 @@ export default function CoreValues() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-white border border-green-100 rounded-2xl p-6 text-center hover:shadow-md transition-all duration-300"
+              className="bg-white border border-[#ece5d5] rounded-2xl p-6 text-center hover:shadow-md transition-all duration-300"
             >
-              <div className="w-12 h-12 rounded-2xl bg-green-100 flex items-center justify-center mx-auto mb-4">
-                <val.icon size={22} className="text-green-700" />
+              <div className="w-12 h-12 rounded-2xl bg-[#ece5d5] flex items-center justify-center mx-auto mb-4">
+                <val.icon size={22} className="text-[#141210]" />
               </div>
               <h3 className="font-bold text-gray-900 text-base mb-2">{val.title}</h3>
               <p className="text-gray-500 text-sm leading-relaxed">{val.desc}</p>

@@ -76,7 +76,7 @@ export default function DashboardClient({
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 bg-green-50 text-green-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-green-100">
+          <span className="inline-flex items-center gap-1 bg-[#f4efe3] text-[#141210] text-xs font-semibold px-2.5 py-1 rounded-full border border-[#ece5d5]">
             <Clock size={13} /> Active
           </span>
         );
@@ -90,7 +90,7 @@ export default function DashboardClient({
         {/* Header section */}
         <div className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5 mb-8">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-green-50 border border-green-100 flex items-center justify-center text-green-700 font-bold text-xl">
+            <div className="w-14 h-14 rounded-2xl bg-[#f4efe3] border border-[#ece5d5] flex items-center justify-center text-[#141210] font-bold text-xl">
               {profile?.full_name?.charAt(0).toUpperCase() || "C"}
             </div>
             <div>
@@ -114,7 +114,7 @@ export default function DashboardClient({
                 </p>
               )}
               {user && user.email_confirmed_at && (
-                <p className="text-green-600 text-xs mt-2 flex items-center gap-1.5 bg-green-50 border border-green-100 rounded-lg px-2.5 py-1.5 inline-flex">
+                <p className="text-[#141210] text-xs mt-2 flex items-center gap-1.5 bg-[#f4efe3] border border-[#ece5d5] rounded-lg px-2.5 py-1.5 inline-flex">
                   <CheckCircle2 size={13} />
                   <span className="font-medium">Email verified</span>
                 </p>
@@ -141,7 +141,7 @@ export default function DashboardClient({
               onClick={() => setActiveTab("projects")}
               className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === "projects"
-                  ? "bg-green-700 text-white shadow-md shadow-green-700/20"
+                  ? "bg-[#141210] text-white shadow-md shadow-[#141210]/20"
                   : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
               }`}
             >
@@ -157,7 +157,7 @@ export default function DashboardClient({
               onClick={() => setActiveTab("deliverables")}
               className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === "deliverables"
-                  ? "bg-green-700 text-white shadow-md shadow-green-700/20"
+                  ? "bg-[#141210] text-white shadow-md shadow-[#141210]/20"
                   : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
               }`}
             >
@@ -195,14 +195,14 @@ export default function DashboardClient({
                       <p className="text-gray-500 text-sm max-w-sm mx-auto mb-6">
                         Once we begin operations on your customized build, your active projects will sit here.
                       </p>
-                      <Link href="/contact" className="inline-block bg-green-700 hover:bg-green-800 text-white font-semibold rounded-full px-6 py-2.5 text-sm transition-colors cursor-pointer">
+                      <Link href="/contact" className="inline-block bg-[#141210] hover:bg-[#141210] text-white font-semibold rounded-full px-6 py-2.5 text-sm transition-colors cursor-pointer">
                         Start a project inquiry
                       </Link>
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       {projects.map((proj) => (
-                        <div key={proj.id} className="border border-gray-100 hover:border-green-100 rounded-2xl p-5 transition-all bg-gray-50/30">
+                        <div key={proj.id} className="border border-gray-100 hover:border-[#ece5d5] rounded-2xl p-5 transition-all bg-gray-50/30">
                           <div className="flex justify-between items-start gap-3 mb-3">
                             <h4 className="font-bold text-gray-900 text-base">{proj.title}</h4>
                             {getStatusBadge(proj.status)}
@@ -243,7 +243,7 @@ export default function DashboardClient({
                   ) : (
                     <div className="space-y-4">
                       {deliverables.map((deliv) => (
-                        <div key={deliv.id} className="flex flex-col sm:flex-row sm:items-center justify-between border border-gray-100 rounded-2xl p-5 gap-4 hover:border-green-100 transition-colors">
+                        <div key={deliv.id} className="flex flex-col sm:flex-row sm:items-center justify-between border border-gray-100 rounded-2xl p-5 gap-4 hover:border-[#ece5d5] transition-colors">
                           <div>
                             <h4 className="font-bold text-gray-900 text-base mb-1">{deliv.title}</h4>
                             <p className="text-gray-500 text-sm mb-2">{deliv.description}</p>
@@ -258,7 +258,7 @@ export default function DashboardClient({
                               href={deliv.file_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center justify-center gap-2 bg-green-50 border border-green-100 hover:bg-green-100 text-green-700 font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors cursor-pointer self-start sm:self-center"
+                              className="flex items-center justify-center gap-2 bg-[#f4efe3] border border-[#ece5d5] hover:bg-[#ece5d5] text-[#141210] font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors cursor-pointer self-start sm:self-center"
                             >
                               <FileDown size={15} /> Download
                             </a>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ExternalLink, GitBranch } from "lucide-react";
 import SectionLabel from "@/components/shared/SectionLabel";
+import GradientText from "@/components/ui/GradientText";
 
 interface Project {
   title: string;
@@ -23,7 +24,7 @@ const projects: Project[] = [
       "A full-featured client portal with project tracking, invoicing, and team collaboration.",
     liveUrl: "https://tech-nova.co.in/login",
     cta: "View Live →",
-    gradient: "from-green-900/90 to-green-700/80",
+    gradient: "from-[#2563eb] to-[#1d4ed8]",
     label: "tech-nova.co.in",
   },
   {
@@ -33,7 +34,7 @@ const projects: Project[] = [
       "A modern billing and invoicing platform with automated payment tracking.",
     liveUrl: "https://bill-black-six.vercel.app/",
     cta: "View Live →",
-    gradient: "from-gray-900/90 to-slate-700/80",
+    gradient: "from-[#0ea5e9] to-[#0284c7]",
     label: "bill-black-six.vercel.app",
   },
   {
@@ -43,7 +44,7 @@ const projects: Project[] = [
       "A clean, fast journaling app with rich text editing and private entry storage.",
     liveUrl: "https://journal-app-three-ivory.vercel.app/",
     cta: "View Live →",
-    gradient: "from-blue-900/90 to-indigo-800/80",
+    gradient: "from-[#0d9488] to-[#0f766e]",
     label: "journal-app.vercel.app",
   },
   {
@@ -54,87 +55,93 @@ const projects: Project[] = [
     liveUrl: "https://github.com/Umer1444/heart",
     cta: "View on GitHub →",
     isGitHub: true,
-    gradient: "from-purple-900/90 to-fuchsia-800/80",
+    gradient: "from-[#e11d48] to-[#be123c]",
     label: "github.com/Umer1444/heart",
   },
 ];
 
 const tagColors: Record<string, string> = {
-  SaaS: "bg-green-600/90",
-  Dashboard: "bg-green-700/80",
-  "Next.js": "bg-emerald-700/80",
+  SaaS: "bg-[#141210]/90",
+  Dashboard: "bg-[#141210]/80",
+  "Next.js": "bg-[#141210]/80",
   Fintech: "bg-slate-600/90",
   Billing: "bg-slate-700/80",
   React: "bg-cyan-700/80",
   Productivity: "bg-blue-700/80",
   "Full-Stack": "bg-blue-800/80",
-  "Machine Learning": "bg-purple-700/80",
-  Python: "bg-purple-800/80",
-  Healthcare: "bg-fuchsia-800/80",
+  "Machine Learning": "bg-blue-700/80",
+  Python: "bg-slate-700/80",
+  Healthcare: "bg-rose-700/80",
 };
 
 export default function SelectedWork() {
   return (
-    <section id="work" className="py-24 px-6" style={{ backgroundColor: "#f9fafb" }}>
-      <div className="max-w-7xl mx-auto">
+    <section id="work" className="px-6 py-24" style={{ backgroundColor: "#f4efe3" }}>
+      <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4"
+          className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
           <div>
             <div className="mb-4">
               <SectionLabel label="Selected Work" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 max-w-xl">
-              A showcase of real projects we&apos;ve built.
+            <h2 className="max-w-xl text-3xl font-bold text-gray-900 md:text-4xl">
+              A showcase of <GradientText>real projects</GradientText> we&apos;ve built.
             </h2>
-            <p className="text-gray-500 text-base mt-3 max-w-lg">
+            <p className="mt-3 max-w-lg text-base text-gray-500">
               Across a range of industries and programming domains - built with precision and purpose.
             </p>
           </div>
           <Link
             href="/contact"
-            className="text-green-700 font-semibold text-sm hover:text-green-800 transition-colors whitespace-nowrap"
+            className="whitespace-nowrap text-sm font-semibold text-[#141210] transition-colors hover:text-[#141210]"
           >
             Start a Project →
           </Link>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((project, i) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group relative rounded-2xl overflow-hidden bg-gray-900 border border-gray-200 hover:shadow-xl transition-all duration-300"
+              transition={{ duration: 0.5, delay: (i % 2) * 0.1 }}
+              whileHover={{ y: -6 }}
+              className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-[0_24px_60px_-18px_rgba(20,18,16,0.3)]"
             >
-              {/* Gradient background preview */}
-              <div
-                className={`w-full aspect-[16/9] bg-gradient-to-br ${project.gradient} flex items-end p-0 relative overflow-hidden`}
-              >
-                {/* Faint URL label as texture */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-10">
-                  <span className="text-white text-xs font-mono tracking-widest">
+              {/* Browser-window preview */}
+              <div className={`relative aspect-[16/9] overflow-hidden bg-gradient-to-br ${project.gradient}`}>
+                {/* title bar */}
+                <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 bg-black/25 px-4 py-2.5 backdrop-blur-sm">
+                  <span className="h-2.5 w-2.5 rounded-full bg-red-400/90" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/90" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#f6c344]/90" />
+                  <span className="ml-2 truncate rounded-md bg-white/15 px-3 py-0.5 font-mono text-[11px] text-white/80">
                     {project.label}
                   </span>
                 </div>
-                {/* Overlay gradient for text */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                {/* faint repeated label texture */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-[0.08]">
+                  <span className="font-mono text-2xl font-bold tracking-widest text-white">
+                    {project.label}
+                  </span>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent transition-opacity duration-300 group-hover:opacity-70" />
               </div>
 
               {/* Card content */}
-              <div className="p-6 bg-white">
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-3">
+              <div className="p-6">
+                <div className="mb-3 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`text-white text-xs font-medium px-2.5 py-0.5 rounded-full ${
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium text-white ${
                         tagColors[tag] || "bg-gray-600"
                       }`}
                     >
@@ -143,10 +150,10 @@ export default function SelectedWork() {
                   ))}
                 </div>
 
-                <h3 className="font-bold text-gray-900 text-base mb-1.5 leading-snug">
+                <h3 className="mb-1.5 text-base font-bold leading-snug text-gray-900">
                   {project.title}
                 </h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-4">
+                <p className="mb-4 text-sm leading-relaxed text-gray-500">
                   {project.description}
                 </p>
 
@@ -154,7 +161,7 @@ export default function SelectedWork() {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-green-700 text-sm font-semibold hover:text-green-800 transition-colors group/link"
+                  className="group/link inline-flex items-center gap-2 text-sm font-semibold text-[#141210] transition-colors hover:text-[#141210]"
                 >
                   {project.isGitHub ? (
                     <GitBranch size={15} className="flex-shrink-0" />
@@ -168,20 +175,19 @@ export default function SelectedWork() {
           ))}
         </div>
 
-        {/* Subtle note below cards */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.5 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
           className="mt-12 text-center"
         >
-          <p className="text-gray-400 text-sm mb-3">
+          <p className="mb-3 text-sm text-gray-400">
             More projects available on request. We&apos;re always building something new.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-green-700 text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-green-800 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-[#141210] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#141210]"
           >
             Start a Project →
           </Link>

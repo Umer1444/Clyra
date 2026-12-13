@@ -11,7 +11,7 @@ function WhatsAppIcon() {
 }
 
 const buttonBase =
-  "w-12 h-12 rounded-full bg-green-600 flex items-center justify-center shadow-lg cursor-pointer";
+  "w-12 h-12 rounded-full bg-[#141210] flex items-center justify-center shadow-lg cursor-pointer";
 
 export default function FloatingButtons() {
   return (
@@ -21,7 +21,7 @@ export default function FloatingButtons() {
         href="tel:+918591708274"
         className={buttonBase}
         aria-label="Call us"
-        whileHover={{ scale: 1.1, backgroundColor: "#15803d" }}
+        whileHover={{ scale: 1.1, backgroundColor: "#141210" }}
         whileTap={{ scale: 0.93 }}
         initial={{ opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}
@@ -38,7 +38,7 @@ export default function FloatingButtons() {
         rel="noopener noreferrer"
         className={buttonBase}
         aria-label="WhatsApp"
-        whileHover={{ scale: 1.1, backgroundColor: "#15803d" }}
+        whileHover={{ scale: 1.1, backgroundColor: "#141210" }}
         whileTap={{ scale: 0.93 }}
         initial={{ opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}

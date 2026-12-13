@@ -48,7 +48,7 @@ export default function ForgotPasswordForm() {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(5,46,22,0.10)] backdrop-blur-2xl"
+      className="relative w-full max-w-md mx-auto overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-[0_24px_80px_rgba(20,18,16,0.10)] backdrop-blur-2xl"
     >
       <div className="relative p-6 sm:p-8">
         <h2 className="font-semibold text-gray-900 text-2xl tracking-tight mb-2">Forgot your password?</h2>
@@ -62,7 +62,7 @@ export default function ForgotPasswordForm() {
           )}
 
           {successMsg && (
-            <motion.div key="success" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 shadow-sm" role="status">
+            <motion.div key="success" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mb-5 rounded-2xl border border-[#e2dbca] bg-[#f4efe3] px-4 py-3 text-sm text-[#141210] shadow-sm" role="status">
               <div className="flex items-start gap-2">✅ <span>{successMsg}</span></div>
             </motion.div>
           )}
@@ -82,7 +82,7 @@ export default function ForgotPasswordForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-[#141210] focus:ring-4 focus:ring-[#141210]/10"
             />
           </div>
           </div>
@@ -90,7 +90,7 @@ export default function ForgotPasswordForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-2xl bg-[#052e16] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(5,46,22,0.22)] transition-all hover:bg-[#04401d] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99]"
+            className="w-full rounded-2xl bg-[#141210] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(20,18,16,0.22)] transition-all hover:bg-[#04401d] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99]"
           >
             {loading ? "Sending..." : "Send reset link →"}
           </button>

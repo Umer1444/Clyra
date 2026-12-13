@@ -6,8 +6,8 @@ import SectionLabel from "@/components/shared/SectionLabel";
 const items = [
   {
     icon: Target,
-    color: "#052e16",
-    bg: "#f0fdf4",
+    color: "#141210",
+    bg: "#f4efe3",
     label: "Our Mission",
     text:
       "To empower startups and SMEs with scalable digital solutions that drive measurable business growth - combining technical excellence with strategic clarity at every step.",
@@ -48,7 +48,9 @@ export default function MissionVision() {
               position: "relative",
               borderRadius: 20,
               overflow: "hidden",
-              background: "linear-gradient(135deg, #052e16 0%, #064e3b 60%, #065f46 100%)",
+              background: "#ffffff",
+              border: "2px solid #141210",
+              boxShadow: "6px 6px 0 #141210",
               padding: "56px 48px",
               display: "flex",
               alignItems: "center",
@@ -64,7 +66,7 @@ export default function MissionVision() {
                 width: 300,
                 height: 300,
                 borderRadius: "50%",
-                background: "rgba(74,222,128,0.08)",
+                background: "rgba(37,99,235,0.06)",
               }}
             />
             <div
@@ -75,7 +77,7 @@ export default function MissionVision() {
                 width: 200,
                 height: 200,
                 borderRadius: "50%",
-                background: "rgba(74,222,128,0.05)",
+                background: "rgba(246,195,68,0.12)",
               }}
             />
 
@@ -83,15 +85,11 @@ export default function MissionVision() {
               <span
                 style={{
                   display: "inline-block",
-                  backgroundColor: "rgba(74,222,128,0.15)",
-                  border: "1px solid rgba(74,222,128,0.3)",
-                  color: "#4ade80",
+                  color: "#b45309",
                   fontSize: 11,
                   fontWeight: 700,
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.18em",
                   textTransform: "uppercase",
-                  padding: "4px 12px",
-                  borderRadius: 9999,
                   marginBottom: 20,
                 }}
               >
@@ -101,7 +99,7 @@ export default function MissionVision() {
                 style={{
                   fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
                   fontWeight: 800,
-                  color: "#ffffff",
+                  color: "#141210",
                   lineHeight: 1.25,
                   marginBottom: 24,
                   letterSpacing: "-0.02em",
@@ -121,12 +119,12 @@ export default function MissionVision() {
                       display: "flex",
                       alignItems: "flex-start",
                       gap: 10,
-                      color: "rgba(187,247,208,0.9)",
+                      color: "#57534e",
                       fontSize: 15,
                       lineHeight: 1.5,
                     }}
                   >
-                    <span style={{ color: "#4ade80", marginTop: 1, flexShrink: 0 }}>✓</span>
+                    <span style={{ color: "#2563eb", marginTop: 1, flexShrink: 0, fontWeight: 700 }}>✓</span>
                     {item}
                   </li>
                 ))}
